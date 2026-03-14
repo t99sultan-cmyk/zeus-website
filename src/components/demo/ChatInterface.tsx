@@ -40,23 +40,21 @@ export default function ChatInterface({ niche }: ChatInterfaceProps) {
     ]);
   }, [niche]);
 
-  // Scroll to bottom on new message locally, preventing window scroll
-  useEffect(() => {
+  const scrollToBottom = () => {
     const chatContainer = document.getElementById('chat-scroll-container');
     if (chatContainer) {
       setTimeout(() => {
-        // Check if user is scrolled near the bottom (allow 150px threshold)
-        const isNearBottom = chatContainer.scrollHeight - chatContainer.scrollTop - chatContainer.clientHeight < 150;
-        
-        // Always scroll to bottom for the initial load or if they are already at the bottom
-        if (messages.length <= 2 || isNearBottom) {
-          chatContainer.scrollTo({
-            top: chatContainer.scrollHeight,
-            behavior: 'smooth'
-          });
-        }
+        chatContainer.scrollTo({
+          top: chatContainer.scrollHeight,
+          behavior: 'smooth'
+        });
       }, 50);
     }
+  };
+
+  // Scroll to bottom on initial load or when messages arrive
+  useEffect(() => {
+    scrollToBottom();
   }, [messages, isLoading]);
 
   const handleSend = async (text: string) => {

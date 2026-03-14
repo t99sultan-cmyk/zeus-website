@@ -70,7 +70,7 @@ export default function Tariffs() {
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.5 }}
           className="text-4xl md:text-5xl font-bold mb-16 text-center tracking-tight"
         >
           Тарифы
@@ -82,7 +82,7 @@ export default function Tariffs() {
               key={idx}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{ duration: 0.6, delay: idx * 0.15 }}
               className={cn(
                 "relative flex flex-col p-8 rounded-3xl border transition-all duration-300",
