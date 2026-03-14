@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #D4AF37;
+  --color-gold-hover: #F3E5AB;
+  --color-background: #050505;
+  --color-surface: #111;
+  --color-surface-border: #222;
+  --color-text-main: #f4f4f5;
+  --color-text-muted: #a1a1aa;
+}
+
+@layer base {
+  :root {
+    --gold: #D4AF37;
+    --gold-hover: #F3E5AB;
+    --bg-color: #050505;
+    --surface: #111;
+    --surface-border: #222;
+    --text-main: #f4f4f5;
+    --text-muted: #a1a1aa;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: Arial, Helvetica, sans-serif; /* We will inject Inter via next/font */
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Lenis default recommended styles */
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+}
